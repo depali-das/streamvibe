@@ -1,21 +1,10 @@
-function Navbar() {
+function Navbar({ watchlistCount }) {
   return (
-    <nav className="navbar">
-      <div className="logo">
-        STREAM<span>VIBE</span>
-      </div>
-
-      <ul className="nav-links">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Movies</a></li>
-        <li><a href="#">TV Shows</a></li>
-        <li><a href="#">My List</a></li>
-      </ul>
-
-      <div className="nav-actions">
-        <button className="search-btn">⌕</button>
-        <button className="profile-btn">D</button>
-      </div>
+    <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", background: "#000", color: "#fff" }}>
+      <h1 style={{ color: "#e50914" }}>StreamVibe</h1>
+      <span style={{ background: "#e50914", padding: "4px 12px", borderRadius: "20px" }}>
+        Watchlist: {watchlistCount}
+      </span>
     </nav>
   );
 }

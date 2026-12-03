@@ -5,11 +5,6 @@ A responsive TV show discovery and watchlist application built with React and Vi
 **Live Demo:** https://streamvibe11.netlify.app/
 **【entity-GitHub¦canonical_name=GitHub】:** https://github.com/depali-das/streamvibe
 
-## Screenshots
-
-![Home Page](./screenshots/home.png)
-![Show Details](./screenshots/details.png)
-![Watchlist Page](./screenshots/watchlist.png)
 
 ## Features
 

@@ -1,31 +1,49 @@
-# StreamVibe - Netflix-style Streaming UI
+# StreamVibe – Interactive Media & Video Streaming Hub
 
-Built with React + Vite for SkillMe Week 1 & Week 2 Task.
+A responsive TV show discovery and watchlist application built with React and Vite.
 
 ## Features
 
-### Week 1 - Show Catalogue with Components & Props
-- Navbar with logo & profile
-- Hero section with Featured show - The Last Signal, video, rating & buttons
-- 4 Rows - Trending Now, Comedy, Drama and Sci-Fi with 15 shows
-- Reusable components - ShowCard & ShowRow using props
-- Dark theme, hover effect & responsive design
+### Show Catalogue
+- Featured hero with a video trailer
+- Reusable show cards and horizontally scrolling catalogue rows
+- Dark theme and responsive layout
 
-### Week 2 - Genre Filters, Details & Watchlist with State
-- Genre filtering with useState - All, Trending, Comedy, Drama and Sci-Fi
-- Show details modal on card click with full details, Close button
-- Close modal by backdrop click and Escape key
-- Watchlist with Add / Remove toggle, no duplicate show
-- My Watchlist row at top with empty message when no show added
-- Watchlist count shown in Navbar, always matches Watchlist row
-- Conditional rendering, lifted state and event handlers with props
+### Search, Details & Routing
+- TV show data and search powered by the TVMaze API
+- Genre filters, including Trending, Drama, Comedy and Science-Fiction
+- Quick-view modal with backdrop and Escape-key support
+- Show details at `/show/:id`, with support for direct links and refreshes
+- Loading and error states, plus fallbacks for missing show information
 
-## How to run
+### Watchlist & Ratings
+- Add or remove shows from the watchlist, with duplicate prevention
+- Watchlist page at `/watchlist` and live Navbar count
+- Rate shows from one to five stars
+- Watchlist and ratings persist in browser LocalStorage
+
+## Run locally
+
+```bash
 npm install
 npm run dev
+```
 
-## Live Demo
-[Netlify link here]
+## Project checks
+
+```bash
+npm run lint
+npm run build
+```
+
+## Netlify deployment
+
+The `public/_redirects` file contains the SPA rewrite needed for direct route access and refresh:
+
+```text
+/* /index.html 200
+```
 
 ## Author
+
 Depali Das

@@ -1,49 +1,73 @@
 import { useWatchlist } from "../context/WatchlistContext";
+import { fallbackPoster } from "../data/tvmaze";
 import StarRating from "./StarRating";
 
-function ShowCard({ show, onSelect }) {
+function ShowCard({ show, onSelect, onPreview }) {
   const { addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist();
   const inList = isInWatchlist(show.id);
+  const genres = Array.isArray(show.genres)
+    ? show.genres
+    : show.genre
+      ? [show.genre]
+      : [];
+  const title = show.title || show.name || "Untitled show";
 
-  const title = show.title || show.name;
-  const poster = show.poster || show.image?.medium || show.image?.original;
-  const genre = show.genre || (show.genres ? show.genres.join(", ") : "");
+  const toggleWatchlist = (event) => {
+    event.stopPropagation();
+    if (inList) {
+      removeFromWatchlist(show.id);
+    } else {
+      addToWatchlist(show);
+    }
+  };
 
   return (
-    <div
-      className="show-card"
-      onClick={() => onSelect(show)}
-      role="group"
-    >
-      <button className="show-card-details" aria-label={`View details for ${title}`}>
-        <img src={poster} alt="" />
+    <article className="show-card">
+      <button
+        className="show-card-details"
+        type="button"
+        onClick={() => onSelect(show)}
+        aria-label={`View ${title} details`}
+      >
+        <img
+          src={show.poster || show.image?.medium || show.image?.original || fallbackPoster}
+          alt={`${title} poster`}
+          loading="lazy"
+          decoding="async"
+          onError={(event) => {
+            event.currentTarget.src = fallbackPoster;
+            event.currentTarget.onerror = null;
+          }}
+        />
       </button>
       <div className="show-card-content">
         <h3>{title}</h3>
         <p className="show-card-meta">
-          {genre} • ⭐ {show.rating}
+          {genres.length ? genres.join(", ") : "No genres listed"}
+          {" • ⭐ "}
+          {show.rating ?? "Not rated"}
         </p>
-
         <div onClick={(event) => event.stopPropagation()}>
           <StarRating showId={show.id} />
         </div>
-
         <button
-          type="button"
           className="watchlist-toggle"
-          onClick={(e) => {
-            e.stopPropagation();
-            if (inList) {
-              removeFromWatchlist(show.id);
-            } else {
-              addToWatchlist(show);
-            }
-          }}
+          type="button"
+          onClick={toggleWatchlist}
         >
           {inList ? "Remove from Watchlist" : "Add to Watchlist"}
         </button>
+        {onPreview && (
+          <button
+            className="quick-view-button"
+            type="button"
+            onClick={() => onPreview(show)}
+          >
+            Quick view
+          </button>
+        )}
       </div>
-    </div>
+    </article>
   );
 }
 

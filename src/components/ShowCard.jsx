@@ -1,18 +1,46 @@
-function ShowCard({ show, onSelect, onToggleWatchlist, isInWatchlist }) {
+import { useWatchlist } from "../context/WatchlistContext";
+import StarRating from "./StarRating";
+
+function ShowCard({ show, onSelect }) {
+  const { addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist();
+  const inList = isInWatchlist(show.id);
+
+  const title = show.title || show.name;
+  const poster = show.poster || show.image?.medium || show.image?.original;
+  const genre = show.genre || (show.genres ? show.genres.join(", ") : "");
+
   return (
-    <div onClick={() => onSelect(show)} style={{ cursor: "pointer", width: "200px", background: "#222", borderRadius: "8px", overflow: "hidden" }}>
-      <img src={show.poster} alt={show.title} style={{ width: "100%", height: "280px", objectFit: "cover" }} />
-      <div style={{ padding: "10px" }}>
-        <h3>{show.title}</h3>
-        <p>{show.genre} • ⭐ {show.rating}</p>
+    <div
+      className="show-card"
+      onClick={() => onSelect(show)}
+      role="group"
+    >
+      <button className="show-card-details" aria-label={`View details for ${title}`}>
+        <img src={poster} alt="" />
+      </button>
+      <div className="show-card-content">
+        <h3>{title}</h3>
+        <p className="show-card-meta">
+          {genre} • ⭐ {show.rating}
+        </p>
+
+        <div onClick={(event) => event.stopPropagation()}>
+          <StarRating showId={show.id} />
+        </div>
+
         <button
+          type="button"
+          className="watchlist-toggle"
           onClick={(e) => {
             e.stopPropagation();
-            onToggleWatchlist(show.id);
+            if (inList) {
+              removeFromWatchlist(show.id);
+            } else {
+              addToWatchlist(show);
+            }
           }}
-          style={{ width: "100%", padding: "8px", marginTop: "8px", background: "#e50914", color: "#fff", border: "none", borderRadius: "4px", cursor: "pointer" }}
         >
-          {isInWatchlist ? "Remove from Watchlist" : "Add to Watchlist"}
+          {inList ? "Remove from Watchlist" : "Add to Watchlist"}
         </button>
       </div>
     </div>

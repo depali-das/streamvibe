@@ -1,30 +1,49 @@
 import { useEffect } from "react";
+import { useWatchlist } from "../context/WatchlistContext";
+import StarRating from "./StarRating";
 
-function ShowModal({ show, onClose, onToggleWatchlist, isInWatchlist }) {
+function ShowModal({ show, onClose }) {
+  const { addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist();
+
   useEffect(() => {
-    const handleKey = (e) => {
-      if (e.key === "Escape") onClose();
+    if (!show) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") onClose();
     };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [onClose]);
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [show, onClose]);
 
   if (!show) return null;
+  const inList = isInWatchlist(show.id);
+  const title = show.title || show.name;
+  const poster = show.poster || show.image?.medium || show.image?.original;
+  const genre = show.genre || (show.genres ? show.genres.join(", ") : "");
 
   return (
-    <div onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 50, padding: "16px" }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="show-modal-title" onClick={(e) => e.stopPropagation()} style={{ background: "#222", color: "#fff", borderRadius: "12px", maxWidth: "500px", width: "100%", maxHeight: "calc(100vh - 32px)", overflowY: "auto", padding: "20px" }}>
-        <img src={show.poster} alt={show.title} style={{ width: "100%", height: "clamp(140px, 35vh, 280px)", objectFit: "cover", borderRadius: "8px" }} />
-        <h2 id="show-modal-title" style={{ marginTop: "12px" }}>{show.title}</h2>
-        <p>{show.genre} • ⭐ {show.rating}</p>
-        <p style={{ marginTop: "10px" }}>{show.description}</p>
-        <div style={{ display: "flex", gap: "8px", marginTop: "16px" }}>
-          <button onClick={() => onToggleWatchlist(show.id)} style={{ flex: 1, padding: "10px", background: "#e50914", color: "#fff", border: "none", borderRadius: "6px", cursor: "pointer" }}>
-            {isInWatchlist ? "Remove from Watchlist" : "Add to Watchlist"}
+    <div className="show-modal-backdrop" onClick={onClose}>
+      <div
+        className="show-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="show-modal-title"
+        onClick={(event) => event.stopPropagation()}
+      >
+        {poster && <img className="show-modal-poster" src={poster} alt="" />}
+        <h2 id="show-modal-title">{title}</h2>
+        <p>{genre} • ⭐ {show.rating}</p>
+        <p className="show-modal-description">{show.description}</p>
+        <StarRating showId={show.id} />
+        <div className="show-modal-actions">
+          <button
+            className="watchlist-toggle"
+            onClick={() => (inList ? removeFromWatchlist(show.id) : addToWatchlist(show))}
+          >
+            {inList ? "Remove from Watchlist" : "Add to Watchlist"}
           </button>
-          <button onClick={onClose} style={{ flex: 1, padding: "10px", background: "#555", color: "#fff", border: "none", borderRadius: "6px", cursor: "pointer" }}>
-            Close
-          </button>
+          <button className="modal-close" onClick={onClose}>Close</button>
         </div>
       </div>
     </div>

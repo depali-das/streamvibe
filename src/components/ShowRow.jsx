@@ -1,18 +1,12 @@
 import ShowCard from "./ShowCard";
 
-function ShowRow({ title, shows, onSelect, onToggleWatchlist, watchlist }) {
+function ShowRow({ title, shows, onSelect }) {
   return (
     <div style={{ padding: "16px" }}>
-      <h2>{title}</h2>
-      <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+      <h2 style={{ color: "#fff" }}>{title}</h2>
+      <div className="show-row">
         {shows.map((show) => (
-          <ShowCard
-            key={show.id}
-            show={show}
-            onSelect={onSelect}
-            onToggleWatchlist={onToggleWatchlist}
-            isInWatchlist={watchlist.includes(show.id)}
-          />
+          <ShowCard key={show.id} show={show} onSelect={onSelect} />
         ))}
       </div>
     </div>
